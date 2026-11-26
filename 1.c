@@ -250,21 +250,26 @@ void four(char* source)
 
 	int num[10];
 	for (i = j = k = 0;pr[j] != '\0';j++)//将数组中字符串的*首字母*字数映射到另一个数组中
+{
+	if (pr[j] != ' ' && pr[j] != '\n')
 	{
-		if (pr[j] != ' ')
-		{
-			i++;
-		}
+		i++;
+	}
+	else
+	{
+		num[k++] = i;
+		i = 0;
+		if (pr[j + 1] == '\0')
+			break;
 		else
 		{
-			num[k++] = i;
-			i = 0;
 			for (;pr[j] != '\n';j++)
 			{
 				;
 			}
 		}
 	}
+}
 
 	for (i = 0;pr[i] != '\0';i++)//将pr数组中每个字符串末尾的\n转换为\0
 	{
